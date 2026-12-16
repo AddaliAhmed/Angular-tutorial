@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 //importing FormsModule
 import { FormsModule } from '@angular/forms';
 
@@ -20,5 +20,18 @@ export class FirstComponent {
 
   protected username = 'Ahmed';
 
+  protected count = signal(0);
+
+  increaseCount(): void{
+    this.count.update(value => value+1);
+  }
+
+  decreaseCount(): void{
+    this.count.update(value => value-1);
+  }
+
+  resetCount(): void{
+    this.count.set(0);
+  }
 
 }

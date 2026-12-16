@@ -13,3 +13,9 @@
 <!--Two way binding-->
 <input type="text" name="" id="" [(ngModel)]="username">
 <h1>{{ username }}</h1>
+
+<!--Testing signal-->
+<h1>{{ count() }}</h1>
+<button (click)="increaseCount()">+</button>
+<button (click)="decreaseCount()">-</button>
+<button (click)="resetCount()">Reset</button>
