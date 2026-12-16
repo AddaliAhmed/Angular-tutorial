@@ -1,5 +1,5 @@
 //importing modules im using
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, effect } from '@angular/core';
 //importing FormsModule
 import { FormsModule } from '@angular/forms';
 
@@ -25,7 +25,11 @@ export class FirstComponent {
   //testing signals
   protected count = signal(0);
 
-  protected doubleCount = computed(()=>this.count()*2);
+  protected readonly doubleCount = computed(()=>this.count()*2);
+
+  protected readonly countAlert = effect(()=>{
+    alert('Count changed '+this.count())
+  });
 
   protected increaseCount(): void{
     this.count.update(value => value+1);
