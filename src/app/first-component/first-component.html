@@ -1,1 +1,15 @@
 <p>This is my first angular component!</p>
+
+<!--Interpolation-->
+<h1>{{ title }}</h1>
+
+<!--Property binding-->
+<!--Event binding-->
+<!--Combining bindings-->
+<button [disabled]="isDisabled" (click)="onClick()">Testing property binding and Event binding</button>
+
+<br>
+
+<!--Two way binding-->
+<input type="text" name="" id="" [(ngModel)]="username">
+<h1>{{ username }}</h1>
